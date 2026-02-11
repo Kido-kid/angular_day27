@@ -1,0 +1,29 @@
+<section class="accordion">
+  @for (item of items; track $index) {
+    <article class="accordion-item">
+      <h3>
+        <button
+          id="accordion-header-{{$index}}"
+          class="accordion-header"
+          role="button"
+          aria-expanded="{{isExpanded($index)}}"
+          aria-controls="accordion-panel-{{$index}}"
+          (click)="toggle($index)"
+          (keydown)="handleKey($event, $index)"
+        >
+          {{ item.title }}
+        </button>
+      </h3>
+
+      <section
+        id="accordion-panel-{{$index}}"
+        class="accordion-panel"
+        role="region"
+        [attr.aria-labelledby]="'accordion-header-' + $index"
+        [hidden]="!isExpanded($index)"
+      >
+        <p>{{ item.content }}</p>
+      </section>
+    </article>
+  }
+</section>

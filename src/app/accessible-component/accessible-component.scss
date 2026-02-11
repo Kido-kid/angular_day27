@@ -1,0 +1,83 @@
+/* accordion.component.scss */
+
+/* Overall accordion wrapper */
+.accordion {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: #fff;
+}
+
+/* Each accordion item */
+.accordion-item {
+  border-top: 1px solid #ddd;
+
+  &:first-child {
+    border-top: none;
+  }
+}
+
+/* Headings */
+.accordion-item h3 {
+  margin: 0;
+}
+
+/* Accordion header button */
+.accordion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  background-color: #f9f9f9;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: #f0f0f0;
+  }
+
+  &:focus {
+    outline: 3px solid #0078d4; /* High contrast focus ring */
+    outline-offset: 2px;
+  }
+}
+
+/* Expanded state indicator (optional arrow) */
+.accordion-header::after {
+  content: '▸';
+  transition: transform 0.2s ease;
+}
+
+.accordion-header[aria-expanded="true"]::after {
+  transform: rotate(90deg);
+}
+
+/* Accordion panel */
+.accordion-panel {
+  padding: 1rem;
+  background-color: #fff;
+  border-top: 1px solid #ddd;
+  animation: expand 0.25s ease-out;
+}
+
+/* Smooth expand/collapse animation */
+@keyframes expand {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hidden panels should not take space */
+[hidden] {
+  display: none !important;
+}
